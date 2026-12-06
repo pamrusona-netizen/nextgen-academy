@@ -5,13 +5,13 @@ const rateLimit = require('express-rate-limit');
 const path = require('path');
 require('dotenv').config();
 
-const authRoutes = require('./src/routes/auth');
-const courseRoutes = require('./src/routes/courses');
-const enrollmentRoutes = require('./src/routes/enrollments');
-const paymentRoutes = require('./src/routes/payments');
-const contentRoutes = require('./src/routes/content');
-const examRoutes = require('./src/routes/exams');
-const adminRoutes = require('./src/routes/admin');
+const authRoutes = require('./routes/auth');
+const courseRoutes = require('./routes/courses');
+const enrollmentRoutes = require('./routes/enrollments');
+const paymentRoutes = require('./routes/payments');
+const contentRoutes = require('./routes/content');
+const examRoutes = require('./routes/exams');
+const adminRoutes = require('./routes/admin');
 
 const app = express();
 const PORT = process.env.PORT || 5000;
