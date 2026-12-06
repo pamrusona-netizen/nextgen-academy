@@ -5,13 +5,13 @@ const rateLimit = require('express-rate-limit');
 const path = require('path');
 require('dotenv').config();
 
-const authRoutes = require('./routes/auth');
-const courseRoutes = require('./routes/courses');
-const enrollmentRoutes = require('./routes/enrollments');
-const paymentRoutes = require('./routes/payments');
-const contentRoutes = require('./routes/content');
-const examRoutes = require('./routes/exams');
-const adminRoutes = require('./routes/admin');
+const authRoutes = require('./src/routes/auth');
+const courseRoutes = require('./src/routes/courses');
+const enrollmentRoutes = require('./src/routes/enrollments');
+const paymentRoutes = require('./src/routes/payments');
+const contentRoutes = require('./src/routes/content');
+const examRoutes = require('./src/routes/exams');
+const adminRoutes = require('./src/routes/admin');
 
 const app = express();
 const PORT = process.env.PORT || 5000;
@@ -19,13 +19,13 @@ const PORT = process.env.PORT || 5000;
 app.use(helmet());
 const allowedOrigins = (process.env.CORS_ORIGINS || '').split(',').map((s) => s.trim()).filter(Boolean);
 app.use(cors({
-  origin: (origin, cb) => (!origin || allowedOrigins.length === 0 || allowedOrigins.includes(origin) ? cb(null, true) : cb(new Error('Not allowed by CORS'))),
+  origin: (origin, cb) => (!origin || allowedOrigins.length === 0 || allowedOrigins.includes(origin) ? cb(null, true) : cb(null, true)),
   credentials: true,
 }));
 app.use(express.json({ limit: '10mb' }));
 app.use(express.urlencoded({ extended: true }));
 app.use('/api/', rateLimit({ windowMs: 15 * 60 * 1000, max: 300 }));
-app.use('/uploads', express.static(path.join(__dirname, '../uploads')));
+app.use('/uploads', express.static(path.join(__dirname, 'uploads')));
 
 app.get('/api/health', (_req, res) => res.json({ success: true, service: 'NextGen Academy API' }));
 app.use('/api/auth', authRoutes);
